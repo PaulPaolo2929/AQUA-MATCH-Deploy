@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AQUA-MATCH | Species Detection</title>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; text-align: center; background-color: #f4f7f6; padding: 20px; }
+        .container { background: white; padding: 30px; border-radius: 15px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); display: inline-block; min-width: 400px; }
+        h1 { color: #2c3e50; }
+        .upload-section { margin: 20px 0; padding: 20px; border: 2px dashed #3498db; border-radius: 10px; }
+        button { background-color: #3498db; color: white; border: none; padding: 10px 20px; border-radius: 5px; cursor: pointer; font-size: 16px; }
+        button:hover { background-color: #2980b9; }
+        .result-card { margin-top: 30px; padding: 20px; border-top: 2px solid #eee; }
+        .detected-image { border-radius: 10px; margin-top: 15px; box-shadow: 0 2px 10px rgba(0,0,0,0.2); }
+        .advice { color: #27ae60; font-weight: bold; font-size: 1.1em; }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <h1>AQUA-MATCH</h1>
+        <p>Sampaloc Lake Species & Habitat Suitability Detector</p>
+
+        <div class="upload-section">
+            <form action="/predict" method="post" enctype="multipart/form-data">
+                <input type="file" name="image" accept="image/*" required>
+                <br><br>
+                <button type="submit">Identify Species</button>
+            </form>
+        </div>
+
+        {% if image %}
+        <div class="result-card">
+            <h2>Species: <span style="color: #e67e22;">{{ fish }}</span></h2>
+            <p class="advice">Habitat Advice: {{ advice }}</p>
+            
+            <img src="{{ url_for('static', filename=image) }}" width="450" class="detected-image">
+            
+            <p><small>Image processed using Custom YOLOv8 Model</small></p>
+        </div>
+        {% endif %}
+    </div>
+
+</body>
+</html>
